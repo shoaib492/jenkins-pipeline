@@ -1,4 +1,4 @@
 FROM nginx:alpine
 COPY index.html styles.css /usr/share/nginx/html/
-EXPOSE 85:80
+EXPOSE 95:80
 CMD ["nginx", "-g", "daemon off;"]
