@@ -39,7 +39,7 @@ pipeline {
         stage('Deploy') {
            steps{
                 echo "deploying application to production"
-                sh "docker run -d -p 65:80 shoaibmangalgiri/jenkins-image:latest"
+                sh "docker run -d -p 75:80 shoaibmangalgiri/jenkins-image:latest"
                 echo "Application deployed successfully"
             }
         }
