@@ -1,33 +1,47 @@
+@Library("shared") _
 pipeline {
-    agent any
-    stages {
-        stage('Checkout') {
-            steps { checkout scm }
-        }
-        stage('Build Image') {
+    agent {label "worker"}
+ stages {
+     stage('Hello'){
+         steps{
+             script{
+                 hello()
+             }
+         }
+     }        
+     stage('Pull') {
             steps {
-                sh 'docker build -t vertex-studio:${BUILD_NUMBER} .'
-                sh 'docker tag vertex-studio:${BUILD_NUMBER} vertex-studio:latest'
+                echo "Cloning git repo"
+                git url: "https://github.com/shoaib492/jenkins-pipeline.git", branch:"main"
+                echo "Repo cloned successfully"
             }
+        }
+        stage('Build') {
+            steps {
+                echo "Building image from Dockerfile"
+                sh "docker build -t frontend-image ."
+                echo "Image built successfully"
+            }
+        }
+        stage('Push') {
+            steps {
+                echo "Pushing application image to docker hub" 
+                              withCredentials([usernamePassword(
+                    credentialsId:"dockercred",
+                    usernameVariable:"dockeruser", 
+                    passwordVariable:"dockerpass")]){
+                sh 'echo $dockerpass | docker login -u $dockeruser --password-stdin'
+                sh "docker image tag frontend-image ${env.dockeruser}/jenkins-image:latest"
+                sh "docker push ${env.dockeruser}/jenkins-image:latest"
+                    }
+        }
         }
         stage('Deploy') {
-            steps {
-                sh '''
-                    docker rm -f vertex-website || true
-                    docker run -d --name vertex-website --restart unless-stopped -p 8000:80 vertex-studio:latest
-                '''
+           steps{
+                echo "deploying application to production"
+                sh "docker run -d -p 35:80 shoaibmangalgiri/jenkins-image:latest"
+                echo "Application deployed successfully"
             }
         }
-        stage('Verify') {
-            steps {
-                sh 'sleep 3'
-                sh 'curl --fail http://localhost:8000/ > /dev/null'
-                sh 'docker ps --filter name=vertex-website'
-            }
-        }
-    }
-    post {
-        success { echo 'Vertex website deployed. Open http://YOUR_EC2_PUBLIC_IP:8000' }
-        failure { echo 'Deployment failed. Check console output.' }
     }
 }
