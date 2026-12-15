@@ -1,11 +1,11 @@
-@Library("shared") _
+@Library("shared-library") _
 pipeline {
     agent {label "worker"}
  stages {
      stage('Hello'){
          steps{
              script{
-                 hello()
+                 shared()
              }
          }
      }        
