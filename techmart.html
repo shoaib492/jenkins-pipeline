@@ -226,7 +226,47 @@ CREATE TABLE orders (
 
 
 
-  
+  USE techmart_db;
+
+INSERT INTO categories (category_name) VALUES
+('Electronics'),
+('Fashion'),
+('Home & Kitchen'),
+('Accessories');
+
+INSERT INTO products (product_name, category, price, stock_quantity) VALUES
+('Wireless Headphones', 'Electronics', 2499.00, 25),
+('Smart Watch', 'Electronics', 3999.00, 15),
+('Cotton T-Shirt', 'Fashion', 799.00, 40),
+('Travel Backpack', 'Accessories', 1499.00, 20),
+('Coffee Maker', 'Home & Kitchen', 2999.00, 10);
+
+INSERT INTO customers (customer_name, email, phone) VALUES
+('Shoaib Mangalgiri', 'shoaib@gmail.com', '9876543210'),
+('Gous Rangrez', 'gous@gmail.com', '9876543211'),
+('Kaif Zartar', 'kaif@gmail.com', '9876543212');
+
+INSERT INTO orders (customer_id, total_amount) VALUES
+(1, 2499.00),
+(2, 3999.00),
+(3, 1499.00);
+
+INSERT INTO inventory (product_id, quantity) VALUES
+(1, 25),
+(2, 15),
+(3, 40),
+(4, 20),
+(5, 10);
+
+SELECT 'Categories' AS table_name, COUNT(*) AS total FROM categories
+UNION ALL
+SELECT 'Products', COUNT(*) FROM products
+UNION ALL
+SELECT 'Customers', COUNT(*) FROM customers
+UNION ALL
+SELECT 'Orders', COUNT(*) FROM orders
+UNION ALL
+SELECT 'Inventory', COUNT(*) FROM inventory;
 
 
   
