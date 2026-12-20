@@ -1,0 +1,174 @@
+cat > /usr/share/nginx/html/index.html <<'EOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechMart | Future of Shopping</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#101a30;color:white;padding:18px 7%;
+display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:800;color:#ff9d36}
+.logo span{color:white}
+nav{display:flex;gap:25px;flex-wrap:wrap}
+nav a{color:#e6eaf2;text-decoration:none;font-size:14px}
+.search{padding:11px 16px;border:0;border-radius:8px;min-width:220px}
+.hero{margin:30px auto;width:86%;min-height:350px;border-radius:22px;
+background:linear-gradient(110deg,#101a30,#263f70);
+color:white;display:flex;align-items:center;justify-content:space-between;
+padding:55px;overflow:hidden}
+.hero h1{font-size:46px;line-height:1.15;margin:15px 0}
+.hero p{color:#cbd5e8;line-height:1.7}
+.tag{color:#ffae53;font-weight:bold;letter-spacing:2px}
+.cta{display:inline-block;background:#ff9d36;color:#172033;
+padding:14px 24px;border-radius:8px;text-decoration:none;
+font-weight:bold;margin-top:25px}
+.hero-art{font-size:125px;filter:drop-shadow(0 15px 20px #0008)}
+section{width:86%;margin:55px auto}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.heading h2{font-size:27px}
+.heading a{color:#e77c16;text-decoration:none;font-weight:bold}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.category{background:white;padding:25px;border-radius:15px;text-align:center;
+box-shadow:0 5px 20px #1720330b}
+.category div{font-size:42px;margin-bottom:12px}
+.category h3{font-size:16px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product{background:white;border-radius:15px;overflow:hidden;
+box-shadow:0 5px 20px #1720330b}
+.product-art{height:175px;background:#edf1f8;display:grid;place-items:center;font-size:75px}
+.product-info{padding:18px}
+.product-info h3{font-size:16px;margin-bottom:9px}
+.rating{color:#e99822;font-size:13px;margin-bottom:12px}
+.price{font-size:20px;font-weight:bold}
+.old{font-size:13px;color:#8b94a5;text-decoration:line-through;margin-left:7px}
+.buy{display:block;text-align:center;background:#142440;color:white;
+padding:11px;border-radius:7px;text-decoration:none;margin-top:15px}
+.offer{background:#ffead5;border-radius:18px;padding:35px;
+display:flex;align-items:center;justify-content:space-between;gap:20px}
+.offer h2{font-size:29px;margin-bottom:10px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.benefit{background:white;padding:25px;border-radius:12px;text-align:center}
+.benefit div{font-size:32px;margin-bottom:10px}
+footer{background:#101a30;color:#d4dbea;padding:40px 7%;margin-top:60px}
+footer h2{color:#ff9d36;margin-bottom:12px}
+footer p{line-height:1.8;font-size:14px}
+@media(max-width:750px){
+.hero{padding:30px;flex-direction:column;align-items:flex-start}
+.hero h1{font-size:34px}.hero-art{font-size:75px}
+.categories,.products{grid-template-columns:repeat(2,1fr)}
+.benefits{grid-template-columns:1fr}
+section,.hero{width:92%}
+}
+@media(max-width:430px){
+.products,.categories{grid-template-columns:1fr}
+.search{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">TECH<span>MART.</span></div>
+<nav>
+<a href="#">Home</a><a href="#categories">Categories</a>
+<a href="#products">Products</a><a href="#deals">Deals</a>
+</nav>
+<input class="search" placeholder="Search electronics...">
+</header>
+
+<div class="hero">
+<div>
+<div class="tag">THE FUTURE IS HERE</div>
+<h1>Upgrade Your<br>Digital Lifestyle.</h1>
+<p>Discover premium technology, incredible deals<br>
+and the latest innovations — all in one place.</p>
+<a class="cta" href="#products">Explore Collection →</a>
+</div>
+<div class="hero-art">🎧</div>
+</div>
+
+<section id="categories">
+<div class="heading"><h2>Shop by Category</h2></div>
+<div class="categories">
+<div class="category"><div>💻</div><h3>Laptops</h3></div>
+<div class="category"><div>📱</div><h3>Smartphones</h3></div>
+<div class="category"><div>🎧</div><h3>Audio</h3></div>
+<div class="category"><div>⌚</div><h3>Smart Wearables</h3></div>
+</div>
+</section>
+
+<section id="products">
+<div class="heading">
+<h2>Featured Products</h2><a href="#products">Explore all →</a>
+</div>
+<div class="products">
+<div class="product">
+<div class="product-art">💻</div>
+<div class="product-info">
+<h3>ProBook Ultra Laptop</h3>
+<div class="rating">★★★★★ (4.8)</div>
+<span class="price">₹64,999</span><span class="old">₹79,999</span>
+<a class="buy" href="#deals">View Product</a>
+</div></div>
+<div class="product">
+<div class="product-art">📱</div>
+<div class="product-info">
+<h3>Nova X Smartphone</h3>
+<div class="rating">★★★★★ (4.7)</div>
+<span class="price">₹29,999</span><span class="old">₹35,999</span>
+<a class="buy" href="#deals">View Product</a>
+</div></div>
+<div class="product">
+<div class="product-art">🎧</div>
+<div class="product-info">
+<h3>Studio Wireless Headphones</h3>
+<div class="rating">★★★★★ (4.9)</div>
+<span class="price">₹4,999</span><span class="old">₹6,999</span>
+<a class="buy" href="#deals">View Product</a>
+</div></div>
+<div class="product">
+<div class="product-art">⌚</div>
+<div class="product-info">
+<h3>Pulse Smart Watch</h3>
+<div class="rating">★★★★☆ (4.6)</div>
+<span class="price">₹3,499</span><span class="old">₹4,999</span>
+<a class="buy" href="#deals">View Product</a>
+</div></div>
+</div>
+</section>
+
+<section id="deals">
+<div class="offer">
+<div>
+<div class="tag">LIMITED TIME OFFER</div>
+<h2>Big Technology. Bigger Savings.</h2>
+<p>Discover exciting deals on your favourite gadgets.</p>
+<a class="cta" href="#products">Shop Deals →</a>
+</div>
+<div style="font-size:75px">🔥</div>
+</div>
+</section>
+
+<section>
+<div class="heading"><h2>The TechMart Promise</h2></div>
+<div class="benefits">
+<div class="benefit"><div>🚚</div><h3>Fast Delivery</h3><p>Quick and reliable shipping.</p></div>
+<div class="benefit"><div>🔒</div><h3>Secure Shopping</h3><p>Your shopping experience matters.</p></div>
+<div class="benefit"><div>🤝</div><h3>Customer Support</h3><p>We're here when you need us.</p></div>
+</div>
+</section>
+
+<footer>
+<h2>TECHMART.</h2>
+<p>Your destination for smarter technology.</p>
+<p>Home | Products | Categories | Contact</p>
+<p>© 2026 TechMart. All rights reserved.</p>
+<p>Legacy Production Environment | CentOS Stream 9 | Nginx</p>
+</footer>
+
+</body>
+</html>
+EOF
